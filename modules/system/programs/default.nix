@@ -3,6 +3,7 @@
 {
   programs = {
     firefox.enable = true;
+    google-chrome.enable = true;
     zsh.enable = true;
     gnupg.agent = {
       enable = true;
