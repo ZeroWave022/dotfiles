@@ -4,6 +4,12 @@
 
 { inputs, config, ... }:
 
+let
+  syncthing-secret = {
+    sopsFile = inputs.secrets + /syncthing.yaml;
+    mode = "0600";
+  };
+in
 {
   sops.defaultSopsFile = inputs.secrets + /default.yaml;
   # This will automatically import SSH keys as age keys
@@ -14,6 +20,8 @@
   sops.age.generateKey = false;
   # This is the actual specification of the secrets.
   sops.secrets = {
+    "syncthing-key-${config.networking.hostName}" = syncthing-secret;
+    "syncthing-cert-${config.networking.hostName}" = syncthing-secret;
     wg-config-file = {
       sopsFile = inputs.secrets + /wireguard.yaml;
       mode = "0600";

@@ -1,11 +1,13 @@
-{ config, osConfig, ... }:
+{ config, ... }:
 
 {
   services.syncthing = {
     enable = true;
+    openDefaultPorts = true;
+    user = config.local.username;
 
-    cert = config.sops.secrets."syncthing-cert-${osConfig.networking.hostName}".path;
-    key = config.sops.secrets."syncthing-key-${osConfig.networking.hostName}".path;
+    cert = config.sops.secrets."syncthing-cert-${config.networking.hostName}".path;
+    key = config.sops.secrets."syncthing-key-${config.networking.hostName}".path;
 
     overrideDevices = true;
     overrideFolders = true;

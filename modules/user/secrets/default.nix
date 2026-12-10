@@ -20,10 +20,6 @@ let
     sopsFile = inputs.secrets + /ssh.yaml;
     mode = "0600";
   };
-  syncthing-secret = {
-    sopsFile = inputs.secrets + /syncthing.yaml;
-    mode = "0600";
-  };
   hackerspace-secret = {
     sopsFile = inputs.secrets + /hackerspace.yaml;
   };
@@ -56,8 +52,6 @@ in
     id_hackerspace = ssh-secret // {
       path = "/home/${username}/.ssh/id_hackerspace";
     };
-    "syncthing-key-${osConfig.networking.hostName}" = syncthing-secret;
-    "syncthing-cert-${osConfig.networking.hostName}" = syncthing-secret;
     gluteus-hostname = hackerspace-secret;
     gluteus-port = hackerspace-secret;
     phoenix-hostname = hackerspace-secret;

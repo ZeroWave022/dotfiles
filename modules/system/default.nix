@@ -17,6 +17,7 @@
     ./printing
     ./programs
     ./secrets
+    ./syncthing
     ./users
     ./virtualisation
   ];

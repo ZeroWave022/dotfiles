@@ -6,7 +6,6 @@
     ./home
     ./secrets
     ./ssh
-    ./syncthing
     ./xdg
     ./zsh
   ];
