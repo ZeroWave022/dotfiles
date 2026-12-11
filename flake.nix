@@ -93,6 +93,10 @@
           hostname = "laptop";
           username = "martin";
         };
+        desktop = mkHost {
+          hostname = "desktop";
+          username = "martin";
+        };
       };
     };
 }
