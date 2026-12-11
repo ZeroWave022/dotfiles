@@ -5,6 +5,8 @@
     enable = true;
     openDefaultPorts = true;
     user = config.local.username;
+    dataDir = "/home/${config.local.username}";
+    configDir = "/home/${config.local.username}/.config/syncthing";
 
     cert = config.sops.secrets."syncthing-cert-${config.networking.hostName}".path;
     key = config.sops.secrets."syncthing-key-${config.networking.hostName}".path;
