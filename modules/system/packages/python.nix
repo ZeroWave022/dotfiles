@@ -12,7 +12,7 @@ in
   options.local.python = {
     extraPackages = lib.mkOption {
       type = lib.types.functionTo (lib.types.listOf lib.types.package);
-      default = [ ];
+      default = _: [ ];
       example = "python-pkgs: with python-pkgs; [ matplotlib numpy pandas ]";
       description = "Extra Python packages";
     };
