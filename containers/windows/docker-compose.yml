@@ -45,8 +45,7 @@ services:
       - NET_RAW
     # Wait 120 seconds before sending SIGTERM when attempting to shut down the Windows VM.
     stop_grace_period: 120s
-    # Restart the Windows VM if the exit code indicates an error.
-    restart: on-failure
+    restart: "no"
     volumes:
       # Mount volume 'data' to use as Windows 'C:' drive.
       - data:/storage
