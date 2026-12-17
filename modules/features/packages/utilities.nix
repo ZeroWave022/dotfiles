@@ -1,7 +1,10 @@
 { inputs, ... }:
 
 {
-  flake.modules.nixos.utilities = {
+  flake.modules.nixos.utilities = { config, ... }: {
+    programs.wireshark.enable = true;
+    users.users.${config.local.username}.extraGroups = [ "wireshark" ];
+
     home-manager.sharedModules = [ inputs.self.modules.homeManager.utilities ];
   };
 
