@@ -14,12 +14,18 @@
     };
   };
 
-  flake.modules.homeManager.home-manager = { osConfig, ... }: {
-    home.username = osConfig.local.username;
-    home.homeDirectory = "/home/${osConfig.local.username}";
-    programs.home-manager.enable = true;
+  flake.modules.homeManager.home-manager =
+    { osConfig, ... }:
 
-    xdg.mimeApps.enable = true;
-    xdg.configFile."mimeapps.list".force = true;
-  };
+    let
+      home = osConfig.users.users.${osConfig.local.username}.home;
+    in
+    {
+      home.username = osConfig.local.username;
+      home.homeDirectory = home;
+      programs.home-manager.enable = true;
+
+      xdg.mimeApps.enable = true;
+      xdg.configFile."mimeapps.list".force = true;
+    };
 }
