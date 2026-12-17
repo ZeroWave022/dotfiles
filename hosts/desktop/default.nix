@@ -10,6 +10,7 @@
     inputs.self.nixosModules.packages.python
     inputs.self.nixosModules.packages.winapps
     inputs.self.nixosModules.virtualisation.virtualbox
+    inputs.self.nixosModules.desktop
   ];
 
   home-manager.users.${config.local.username}.imports = [
@@ -18,13 +19,6 @@
     inputs.self.homeManagerModules.programs
     inputs.self.homeManagerModules.winapps
   ];
-
-  # Use the systemd-boot EFI boot loader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.systemd-boot.xbootldrMountPoint = "/boot";
-
-  boot.loader.efi.canTouchEfiVariables = true;
-  boot.loader.efi.efiSysMountPoint = "/efi";
 
   # This option defines the first version of NixOS you have installed on this particular machine,
   # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.

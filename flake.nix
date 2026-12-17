@@ -77,6 +77,7 @@
         packages.winapps = import ./modules/system/packages/winapps.nix;
         virtualisation.virtualbox = import ./modules/system/virtualisation/virtualbox.nix;
         laptop = import ./modules/laptop;
+        desktop = import ./modules/desktop;
       };
       homeManagerModules = {
         common = import ./modules/user;
