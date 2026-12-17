@@ -241,7 +241,5 @@
         "text/plain" = "org.kde.kwrite.desktop";
       };
     };
-
-    xdg.configFile."mimeapps.list".force = true;
   };
 }
