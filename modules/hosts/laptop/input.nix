@@ -1,10 +1,6 @@
-{ inputs, ... }:
+{ ... }:
 
 {
-  flake.modules.nixos.laptop = {
-    home-manager.sharedModules = [ inputs.self.modules.homeManager.laptop ];
-  };
-
   flake.modules.homeManager.laptop = {
     programs.plasma = {
       input.mice = [

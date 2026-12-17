@@ -7,6 +7,9 @@
     local.username = "martin";
     nixpkgs.overlays = [ inputs.self.overlays.default ];
 
+    # Additional home-manager custom modules for this host, set in this directory.
+    home-manager.sharedModules = [ inputs.self.modules.homeManager.laptop ];
+
     local.python = {
       extraPackages =
         python-pkgs: with python-pkgs; [

@@ -7,6 +7,9 @@
     local.username = "martin";
     nixpkgs.overlays = [ inputs.self.overlays.default ];
 
+    # Additional home-manager custom modules for this host, set in this directory.
+    home-manager.sharedModules = [ inputs.self.modules.homeManager.desktop ];
+
     # This option defines the first version of NixOS you have installed on this particular machine,
     # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.
     #
