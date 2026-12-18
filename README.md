@@ -22,9 +22,9 @@ Generate an `age` key for the machine if needed:
 
 ```sh
 # Using age directly
-age-keygen -o /var/lib/sops-nix/key.txt
+age-keygen -o ~/.config/sops/age/keys.txt
 # Or convert an ssh ed25519 key to an age key
-nix-shell -p ssh-to-age --run "ssh-to-age -private-key -i ~/.ssh/id_ed25519 > /var/lib/sops-nix/key.txt"
+nix-shell -p ssh-to-age --run "ssh-to-age -private-key -i ~/.ssh/id_ed25519 > ~/.config/sops/age/keys.txt"
 ```
 
 Add the host to the `.sops.yaml` file in the `dotfiles-secrets` repo, and re-encrypt the secrets:
